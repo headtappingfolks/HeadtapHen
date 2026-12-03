@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeadtapHen 14.04</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050505;
+    color: #00ff66;
+    font-family: Consolas, monospace;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.35;
+}
+
+.container {
+    padding: 35px 15px;
+}
+
+h1 {
+    color: red;
+    text-shadow: 0 0 15px red;
+    letter-spacing: 4px;
+}
+
+.panel {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+}
+
+#terminal {
+    text-align: left;
+    min-height: 190px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #222;
+    margin-top: 20px;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: #00ff66;
+    transition: width 0.2s;
+}
+
+#firmware-check {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+#result {
+    color: red;
+    text-shadow: 0 0 10px red;
+}
+
+.small {
+    color: #aaa;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+    <h1>HEADTAPHEN</h1>
+    <h2>STARTING GOLDHEN</h2>
+
+    <div class="panel">
+
+        <h3>Target firmware: 14.04</h3>
+
+        <p id="browser-status">Checking browser...</p>
+
+        <p>Preparing HeadtapHen host...</p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <div id="terminal"></div>
+
+        <h3 id="result">GoldHEN Status: NOT LOADED</h3>
+
+        <p id="firmware-check">
+            Firmware 14.04: Compatibility not verified
+        </p>
+<div class="panel">
+    <h2>SYSTEM DIAGNOSTICS</h2>
+
+    <p>Browser: <span id="diag-browser">Checking...</span></p>
+    <p>Target firmware: <span id="diag-firmware">14.04</span></p>
+    <p>Host connection: <span id="diag-host">Checking...</span></p>
+    <p>Exploit compatibility: <span>NOT VERIFIED</span></p>
+    <p>GoldHEN: <span>NOT LOADED</span></p>
+</div>
+
+
+        <p class="small">
+            HEADTAPHEN 14.04 | BROWSER CHECK DEMO
+        </p>
+
+    </div>
+</div>
+
+<script>
+// Matrix background
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const letters = "01HEADTAPHEN";
+const fontSize = 15;
+let columns = Math.floor(canvas.width / fontSize);
+let drops = Array(columns).fill(1);
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff66";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const letter = letters[Math.floor(Math.random() * letters.length)];
+
+        ctx.fillText(letter, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(drawMatrix, 45);
+
+// Browser detection
+const isPS4 = navigator.userAgent.includes("PlayStation 4");
+
+document.getElementById("browser-status").innerText =
+    isPS4 ? "PS4 browser detected" : "Desktop browser preview";
+
+// Terminal demo
+const messages = [
+    "[HEADTAPHEN] Starting host...",
+    "[SYSTEM] Checking browser environment...",
+    "[WEBKIT] Browser interface detected...",
+    "[SYSTEM] Preparing host display...",
+    "[FIRMWARE] Target firmware: 14.04",
+    "[CHECK] Firmware compatibility not verified.",
+    "[GOLDHEN] No exploit has been executed.",
+    "[SYSTEM] Waiting for compatible exploit research..."
+];
+
+const terminal = document.getElementById("terminal");
+const progressBar = document.getElementById("progressBar");
+
+let index = 0;
+
+function addMessage() {
+    if (index < messages.length) {
+        const line = document.createElement("div");
+        line.textContent = messages[index];
+        terminal.appendChild(line);
+
+        index++;
+        progressBar.style.width =
+            Math.round((index / messages.length) * 100) + "%";
+
+        setTimeout(addMessage, 650);
+    }
+}
+document.getElementById("diag-browser").textContent =
+    isPS4 ? "PS4 Browser Detected" : "Desktop Browser Preview";
+
+document.getElementById("diag-host").textContent =
+    window.location.protocol === "http:" ? "Connected to HTTP host" : "Local file / HTTPS";
+addMessage();
+</script>
+
+</body>
+</html>
